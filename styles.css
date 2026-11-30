@@ -82,8 +82,17 @@ button { font: inherit; cursor: pointer; }
     radial-gradient(circle at 20% 15%, rgba(255,105,0,.14), transparent 32%),
     radial-gradient(circle at 82% 12%, rgba(255,141,58,.12), transparent 28%),
     linear-gradient(180deg, #ffffff 0%, #ffffff 54%, #fafafa 100%);
-  padding: 98px 0 84px; overflow: hidden;
+  padding: 48px 0 84px; overflow: hidden;
 }
+.affiliation-logos {
+  display: grid; grid-template-columns: .8fr 1.1fr 1.15fr 1.4fr;
+  align-items: center; gap: 28px; list-style: none;
+  margin: 0 auto 40px; padding: 24px 28px;
+  background: #ffffff; border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: 0 12px 36px rgba(18,19,23,.06);
+}
+.affiliation-logos li { display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 64px; }
+.affiliation-logos img { display: block; width: 100%; height: auto; max-height: 64px; object-fit: contain; }
 .hero-inner { text-align: center; max-width: 900px; margin: 0 auto; }
 .eyebrow {
   display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(255,105,0,.22);
@@ -229,6 +238,9 @@ tr:last-child td { border-bottom: 0; }
 .domain-icon { font-size: 16px; line-height: 1; }
 
 @media (max-width: 900px) {
+  .affiliation-logos { grid-template-columns: 1fr 1fr; gap: 24px 36px; }
+  .affiliation-logos img { max-width: 270px; }
+  .affiliation-logos li:first-child img { max-width: 180px; }
   .stats-grid, .grid-3, .grid-2, .steps, .resource-grid { grid-template-columns: 1fr 1fr; }
   .model-matrix { grid-template-columns: 1fr 1fr; }
   .nav-links { display: none; }
@@ -249,7 +261,10 @@ tr:last-child td { border-bottom: 0; }
 }
 @media (max-width: 620px) {
   .stats-grid, .grid-3, .grid-2, .steps, .resource-grid, .model-matrix { grid-template-columns: 1fr; }
-  .hero { padding-top: 68px; }
+  .hero { padding-top: 32px; }
+  .affiliation-logos { gap: 18px; padding: 18px 14px; margin-bottom: 32px; border-radius: 16px; }
+  .affiliation-logos li { min-height: 44px; }
+  .affiliation-logos li:first-child img { max-width: 132px; }
   .hero h1 { font-size: 44px; }
   .footer-inner { flex-direction: column; }
 }

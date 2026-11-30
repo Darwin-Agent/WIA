@@ -89,6 +89,32 @@ test('all explicitly translated homepage and demo labels exist in both languages
   }
 });
 
+test('the hero shows only the four full institutional marks in the requested order', () => {
+  const hero = html.match(/<header class="hero">([\s\S]*?)<\/header>/)[1];
+  const logos = hero.match(/<ul\b[^>]*class="wrap affiliation-logos"[^>]*>([\s\S]*?)<\/ul>/);
+  assert.ok(logos, 'institutional marks are in the hero');
+  assert.ok(hero.indexOf(logos[0]) < hero.indexOf('<h1'), 'marks precede the paper title');
+  const images = [...logos[1].matchAll(/<img\b([^>]*)\/>/g)].map(match => match[1]);
+  const institutions = ['xiaomi', 'sii', 'ecnu', 'casia'];
+  assert.equal(images.length, institutions.length);
+  for (const [index, institution] of institutions.entries()) {
+    const attributes = images[index];
+    const asset = `assets/affiliations/${institution}_full.png`;
+    assert.ok(attributes.includes(`src="${asset}"`), `${institution} appears in order`);
+    assert.match(attributes, /alt="[^"]+"/);
+    const stat = fs.lstatSync(path.join(root, asset));
+    assert.ok(stat.isFile() && !stat.isSymbolicLink());
+    assert.ok(stat.size > 0 && stat.size < 1000000);
+    const bytes = fs.readFileSync(path.join(root, asset));
+    assert.deepEqual(bytes.subarray(0, 8), Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]));
+    assert.ok(attributes.includes(`width="${bytes.readUInt32BE(16)}"`));
+    assert.ok(attributes.includes(`height="${bytes.readUInt32BE(20)}"`));
+  }
+  const workflow = read('.github/workflows/pages.yml');
+  assert.match(workflow, /for institution in xiaomi sii ecnu casia; do/);
+  assert.match(workflow, /cp "\$asset" _site\/assets\/affiliations\//);
+});
+
 test('the overview video is embedded without autoplay, and its assets are deployable', () => {
   const video = html.match(/<video\b([^>]*id="promoVideo"[^>]*)>([\s\S]*?)<\/video>/);
   assert.ok(video, 'overview video is present');

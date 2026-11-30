@@ -23,8 +23,15 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p _site/demos
+          mkdir -p _site/demos _site/assets/affiliations
           cp index.html demos.html styles.css i18n.js demos.js .nojekyll _site/
+          for institution in xiaomi sii ecnu casia; do
+            asset="assets/affiliations/${institution}_full.png"
+            test ! -L "$asset"
+            test -s "$asset"
+            test "$(stat -c%s "$asset")" -lt 1000000
+            cp "$asset" _site/assets/affiliations/
+          done
           for domain in android mcp os search swe terminal web; do
             test ! -L "demos/$domain.mp4"
             test -s "demos/$domain.mp4"
