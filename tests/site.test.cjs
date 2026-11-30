@@ -89,11 +89,12 @@ test('all explicitly translated homepage and demo labels exist in both languages
   }
 });
 
-test('the hero shows only the four full institutional marks in the requested order', () => {
-  const hero = html.match(/<header class="hero">([\s\S]*?)<\/header>/)[1];
-  const logos = hero.match(/<ul\b[^>]*class="wrap affiliation-logos"[^>]*>([\s\S]*?)<\/ul>/);
-  assert.ok(logos, 'institutional marks are in the hero');
-  assert.ok(hero.indexOf(logos[0]) < hero.indexOf('<h1'), 'marks precede the paper title');
+test('the page starts with only the four full institutional marks in the requested order', () => {
+  const logos = html.match(/<div\b[^>]*class="wrap affiliation-logos"[^>]*>([\s\S]*?)<\/div>/);
+  assert.ok(logos, 'institutional marks are present');
+  assert.doesNotMatch(logos[0], /<(?:ul|li)\b/, 'logos have no list bullets');
+  assert.match(html, /href="styles\.css\?v=[^"]+"/, 'updated styles bypass the old cached layout');
+  assert.equal(html.match(/<body>([\s\S]*?)<nav\b/)[1].trim(), logos[0], 'marks sit above the navigation');
   const images = [...logos[1].matchAll(/<img\b([^>]*)\/>/g)].map(match => match[1]);
   const institutions = ['xiaomi', 'sii', 'ecnu', 'casia'];
   assert.equal(images.length, institutions.length);
