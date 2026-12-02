@@ -1,5 +1,15 @@
 # World Model
 
+<p align="center">
+  <img src="assets/affiliations/xiaomi_full.png" alt="小米 / Xiaomi" width="98" height="32" />
+  &nbsp;
+  <img src="assets/affiliations/sii_full.png" alt="上海创智学院 / Shanghai Innovation Institute" width="114" height="32" />
+  &nbsp;
+  <img src="assets/affiliations/ecnu_full.png" alt="华东师范大学 / East China Normal University" width="167" height="32" />
+  &nbsp;
+  <img src="assets/affiliations/casia_full.png" alt="中国科学院自动化研究所 / Institute of Automation, Chinese Academy of Sciences" width="201" height="32" />
+</p>
+
 [English](README.md) | **简体中文**
 
 **从轨迹学习环境反馈：CPT → SFT → 异步 RL → Evaluation。**
