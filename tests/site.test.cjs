@@ -5,9 +5,9 @@ const { test } = require('node:test');
 
 const root = path.resolve(__dirname, '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
-const html = read('index.html');
+const html = read('site/index.html');
 const paperTitle = 'World Intelligence Agent: Unifying World Modeling and Action Learning for Digital Agents';
-const messages = JSON.parse(read('i18n.js').match(/const MESSAGES = (\{[\s\S]*?\n\});/)[1]);
+const messages = JSON.parse(read('site/i18n.js').match(/const MESSAGES = (\{[\s\S]*?\n\});/)[1]);
 const text = value => value.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
 
 test('OOD scores match all 198 values in the November 12 Pro-judge report table', () => {
@@ -73,7 +73,7 @@ test('Darwin Agent Team is credited in the hero, page metadata and both footers'
   assert.match(hero, teamLink);
   assert.equal(messages.en['common.authored_by'], 'By');
   assert.equal(messages.zh['common.authored_by'], '作者：');
-  for (const file of ['index.html', 'demos.html']) {
+  for (const file of ['site/index.html', 'site/demos.html']) {
     const page = read(file);
     assert.match(page, /<meta name="author" content="Darwin Agent Team" \/>/);
     const footer = page.match(/<footer\b[^>]*>([\s\S]*?)<\/footer>/)[1];
@@ -82,7 +82,7 @@ test('Darwin Agent Team is credited in the hero, page metadata and both footers'
 });
 
 test('all explicitly translated homepage and demo labels exist in both languages', () => {
-  for (const file of ['index.html', 'demos.html']) {
+  for (const file of ['site/index.html', 'site/demos.html']) {
     for (const [, key] of read(file).matchAll(/data-i18n(?:-(?:html|content|aria-label|title-key))?="([^"]+)"/g)) {
       for (const lang of ['en', 'zh']) assert.ok(messages[lang][key], `${file}: ${lang}.${key}`);
     }
@@ -103,10 +103,10 @@ test('the page starts with only the four full institutional marks in the request
     const asset = `assets/affiliations/${institution}_full.png`;
     assert.ok(attributes.includes(`src="${asset}"`), `${institution} appears in order`);
     assert.match(attributes, /alt="[^"]+"/);
-    const stat = fs.lstatSync(path.join(root, asset));
+    const stat = fs.lstatSync(path.join(root, 'site', asset));
     assert.ok(stat.isFile() && !stat.isSymbolicLink());
     assert.ok(stat.size > 0 && stat.size < 1000000);
-    const bytes = fs.readFileSync(path.join(root, asset));
+    const bytes = fs.readFileSync(path.join(root, 'site', asset));
     assert.deepEqual(bytes.subarray(0, 8), Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]));
     assert.ok(attributes.includes(`width="${bytes.readUInt32BE(16)}"`));
     assert.ok(attributes.includes(`height="${bytes.readUInt32BE(20)}"`));
@@ -127,12 +127,12 @@ test('the overview video is embedded without autoplay, and its assets are deploy
   assert.match(video[1], /poster="demos\/WIA_cover_1920x1080\.png"/);
   const workflow = read('.github/workflows/pages.yml');
   for (const asset of ['WIA_promo_1080p.mp4', 'WIA_cover_1920x1080.png']) {
-    const stat = fs.lstatSync(path.join(root, 'demos', asset));
+    const stat = fs.lstatSync(path.join(root, 'site', 'demos', asset));
     assert.ok(stat.isFile() && !stat.isSymbolicLink());
     assert.ok(stat.size > 0 && stat.size < 100000000, `${asset} fits the publication limit`);
     assert.ok(workflow.includes(asset), `${asset} is in the publication manifest`);
   }
-  const bytes = fs.readFileSync(path.join(root, 'demos', 'WIA_promo_1080p.mp4'));
+  const bytes = fs.readFileSync(path.join(root, 'site', 'demos', 'WIA_promo_1080p.mp4'));
   const atoms = [];
   for (let offset = 0; offset + 8 <= bytes.length;) {
     const size = bytes.readUInt32BE(offset);

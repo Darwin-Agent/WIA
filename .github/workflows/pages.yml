@@ -24,25 +24,27 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p _site/demos _site/assets/affiliations
-          cp index.html demos.html styles.css i18n.js demos.js .nojekyll _site/
+          cp site/index.html site/demos.html site/styles.css site/i18n.js site/demos.js site/.nojekyll _site/
           for institution in xiaomi sii ecnu casia; do
-            asset="assets/affiliations/${institution}_full.png"
+            asset="site/assets/affiliations/${institution}_full.png"
             test ! -L "$asset"
             test -s "$asset"
             test "$(stat -c%s "$asset")" -lt 1000000
             cp "$asset" _site/assets/affiliations/
           done
           for domain in android mcp os search swe terminal web; do
-            test ! -L "demos/$domain.mp4"
-            test -s "demos/$domain.mp4"
-            test "$(stat -c%s "demos/$domain.mp4")" -lt 100000000
-            cp "demos/$domain.mp4" _site/demos/
+            asset="site/demos/$domain.mp4"
+            test ! -L "$asset"
+            test -s "$asset"
+            test "$(stat -c%s "$asset")" -lt 100000000
+            cp "$asset" _site/demos/
           done
           for asset in WIA_promo_1080p.mp4 WIA_cover_1920x1080.png; do
-            test ! -L "demos/$asset"
-            test -s "demos/$asset"
-            test "$(stat -c%s "demos/$asset")" -lt 100000000
-            cp "demos/$asset" _site/demos/
+            source="site/demos/$asset"
+            test ! -L "$source"
+            test -s "$source"
+            test "$(stat -c%s "$source")" -lt 100000000
+            cp "$source" _site/demos/
           done
           test -z "$(find _site -type l -print)"
       - uses: actions/configure-pages@v5

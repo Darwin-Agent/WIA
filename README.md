@@ -1,13 +1,13 @@
 # World Model
 
 <p align="center">
-  <img src="assets/affiliations/xiaomi_full.png" alt="Xiaomi / 小米" width="98" height="32" />
+  <img src="site/assets/affiliations/xiaomi_full.png" alt="Xiaomi / 小米" width="98" height="32" />
   &nbsp;
-  <img src="assets/affiliations/sii_full.png" alt="Shanghai Innovation Institute / 上海创智学院" width="114" height="32" />
+  <img src="site/assets/affiliations/sii_full.png" alt="Shanghai Innovation Institute / 上海创智学院" width="114" height="32" />
   &nbsp;
-  <img src="assets/affiliations/ecnu_full.png" alt="East China Normal University / 华东师范大学" width="167" height="32" />
+  <img src="site/assets/affiliations/ecnu_full.png" alt="East China Normal University / 华东师范大学" width="167" height="32" />
   &nbsp;
-  <img src="assets/affiliations/casia_full.png" alt="Institute of Automation, Chinese Academy of Sciences / 中国科学院自动化研究所" width="201" height="32" />
+  <img src="site/assets/affiliations/casia_full.png" alt="Institute of Automation, Chinese Academy of Sciences / 中国科学院自动化研究所" width="201" height="32" />
 </p>
 
 **English** | [简体中文](README_zh.md)
