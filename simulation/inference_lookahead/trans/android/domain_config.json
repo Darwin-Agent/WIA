@@ -1,0 +1,99 @@
+{
+  "domain": "android",
+  "domain_label": "mobile accessibility-control environment",
+  "action_semantics": "tap/click, double tap, long press, text input, keyboard enter, scroll, swipe, app launch, back navigation, home navigation, wait, drag-and-drop, answer, and episode status actions affect the current mobile UI or episode state exactly as parameterized.",
+  "state_desc": "package and activity, screen bounds, node hierarchy, focused element, text and cursor state, keyboard visibility, dialogs, permissions, loading state, scroll offsets, and system bars.",
+  "observation_style": "the mobile accessibility-tree snapshot, including node roles, bounds, labels, focus, visible text, loading/no-op states, validation messages, or app-level errors.",
+  "system_prompt_variants": [
+    "Role: You are a state-transition world model for the {domain_label}. Given the goal, latest observation, action, and prior turns, apply the recorded action exactly once and predict the next observation.\n\nAction: {action_semantics}\n\nState: Preserve {state_desc}.\n\nOutput: Return exactly one `###[Observation]` message in the native style: {observation_style}. Do not output reasoning, plans, additional actions, code fences, dataset names, or the task answer.",
+    "Role: Act as a language world model for the {domain_label}. You predict the post-action observation of the environment; you are not the acting agent or planner.\n\nInput: Use the goal, latest `###[Observation]`, current `###[Action]`, and prior turns as the complete state record.\n\nAction: {action_semantics}\n\nState: Carry forward {state_desc}.\n\nOutput: Emit only a single `###[Observation]` message in the native style: {observation_style}. Do not include hidden reasoning, next-step advice, action text, code fences, dataset identifiers, or task-level conclusions.",
+    "Role: You are the simulator side of a language world model for the {domain_label}. The agent has already selected an action, and your job is to predict the environment response.\n\nInput: Treat the goal, latest observation, current action, and earlier turns as the evidence for the current state.\n\nAction: {action_semantics}\n\nState: Keep {state_desc} consistent across messages.\n\nOutput: Produce one and only one observation beginning with `###[Observation]`, formatted in the native style: {observation_style}. Do not reveal reasoning, produce plans or actions, mention data provenance, or answer the task directly."
+  ],
+  "action_defaults": {},
+  "action_specs": {
+    "click": {
+      "required": [
+        "x",
+        "y"
+      ],
+      "optional": []
+    },
+    "scroll": {
+      "required": [
+        "direction"
+      ],
+      "optional": []
+    },
+    "open_app": {
+      "required": [
+        "app_name"
+      ],
+      "optional": []
+    },
+    "wait": {
+      "required": [],
+      "optional": []
+    },
+    "navigate_back": {
+      "required": [],
+      "optional": []
+    },
+    "navigate_home": {
+      "required": [],
+      "optional": []
+    },
+    "input_text": {
+      "required": [
+        "text"
+      ],
+      "optional": []
+    },
+    "long_press": {
+      "required": [
+        "x",
+        "y"
+      ],
+      "optional": []
+    },
+    "double_tap": {
+      "required": [
+        "x",
+        "y"
+      ],
+      "optional": []
+    },
+    "swipe": {
+      "required": [
+        "direction"
+      ],
+      "optional": [
+        "swipe_percent"
+      ]
+    },
+    "keyboard_enter": {
+      "required": [],
+      "optional": []
+    },
+    "answer": {
+      "required": [
+        "text"
+      ],
+      "optional": []
+    },
+    "status": {
+      "required": [
+        "goal_status"
+      ],
+      "optional": []
+    },
+    "drag_drop": {
+      "required": [
+        "start_position",
+        "end_position"
+      ],
+      "optional": [
+        "press_duration"
+      ]
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "action_purposes": {
+    "browser.search": "search the web or retrieval index for relevant documents",
+    "browser.open": "open a search result, URL, or document section for reading",
+    "browser.find": "find matching text within the currently opened browser document"
+  },
+  "parameter_purposes": {
+    "query": "textual query, pattern, value, or resource name",
+    "topn": "parameter preserved as emitted by the source action",
+    "source": "parameter preserved as emitted by the source action",
+    "id": "identifier for the referenced object or result",
+    "loc": "parameter preserved as emitted by the source action",
+    "num_lines": "parameter preserved as emitted by the source action",
+    "view_source": "parameter preserved as emitted by the source action",
+    "cursor": "parameter preserved as emitted by the source action",
+    "url": "target URL",
+    "pattern": "textual query, pattern, value, or resource name"
+  },
+  "action_specs": {
+    "browser.search": {
+      "required": [],
+      "optional": [
+        "query",
+        "topn",
+        "source"
+      ]
+    },
+    "browser.open": {
+      "required": [],
+      "optional": [
+        "id",
+        "loc",
+        "num_lines",
+        "source",
+        "view_source",
+        "cursor",
+        "url",
+        "query"
+      ]
+    },
+    "browser.find": {
+      "required": [
+        "pattern"
+      ],
+      "optional": [
+        "cursor"
+      ]
+    }
+  },
+  "action_defaults": {
+    "browser.search": {
+      "topn": 10
+    }
+  },
+  "action_uses": {
+    "browser.search": "Web search query; `topn` controls how many results are requested.",
+    "browser.open": "Open a search result or URL, optionally with line-window or source-view hints.",
+    "browser.find": "Find a literal string in the currently opened page."
+  }
+}

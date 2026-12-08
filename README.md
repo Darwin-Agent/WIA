@@ -42,7 +42,7 @@ reward services, and domain-aware evaluation in one source release.
 
 
 [Quick start](#quick-start) · [Installation](ENVIRONMENT.md) · [Model configurations](#models-and-resources) ·
-[Configuration reference](docs/CONFIGURATION.md) · [Services](#required-services) · [Documentation](docs/README.md)
+[Configuration reference](docs/CONFIGURATION.md) · [Services](#required-services) · [Simulation](simulation/README.md) · [Documentation](docs/README.md)
 
 ## Required installation before training
 
@@ -70,6 +70,7 @@ Weights, datasets, cluster configuration and required judge/similarity services 
 - **RL:** separate actor/rollout GPU pools, async generation, weight synchronization and resumable training.
 - **Reward services:** DeepSeek-V4-Flash judge and optional Qwen3 Embedding similarity.
 - **Evaluation:** local vLLM or user-configured compatible inference, CoT controls, domain metrics and resume.
+- **Simulation:** simulation SFT trajectory generation, simulation RL rollout inside a world-model environment, and inference lookahead on four agent benchmarks.
 
 The release includes source, launchers, prompts and framework patches. **Weights, datasets, virtual environments,
 running services and credentials are not included.** Configure them before launching a job.
@@ -141,6 +142,7 @@ See [RL](rl_miles/README.md).
 | RL: 4B / 9B / 27B / 35B-A3B | Ray + Megatron actor + SGLang rollout | LLM judge; similarity disabled by default |
 | RL: 122B-A10B | Ray + Megatron actor + SGLang rollout | LLM judge + similarity API + embedding backend |
 | Evaluation | Local vLLM or user-configured compatible server | LLM judge; `--skip-judge` generates without scoring |
+| Simulation | ms-swift for simulation SFT; Miles for simulation RL | World model, policy/teacher/selector and judge endpoints; sandbox runtime for lookahead |
 
 Miles manages policy rollout; this is **not** the separately deployed DeepSeek judge.
 Deployment: [DeepSeek judge](rl_miles/DS-V4-Flash/README.md) · [Embedding/similarity](rl_miles/Qwen3-embedding/README.md).
@@ -191,6 +193,7 @@ Inject real credentials through the environment, never through committed source 
 - [SFT: load CPT weights and fine-tune with CP4](sft_code/README.md#quick-start)
 - [RL: deploy scorers and launch the Ray cluster](rl_miles/README.md#quick-start)
 - [Evaluation: generate, score, resume and report](eval/README.md#quick-start)
+- [Simulation: sample trajectories, train simulation SFT/RL and run inference lookahead](simulation/README.md)
 
 Inspect `--help` / `DRY_RUN=1` first, then validate model loading, communication and service requests on a small run.
 RL dry-run still requires readable HF `config.json`. Dry-run does not establish GPU readiness.
@@ -209,6 +212,7 @@ The [configuration reference](docs/CONFIGURATION.md) includes default expression
 | [sft_code](sft_code/README.md) | Four SFT launchers and CP/topology validation |
 | [rl_miles](rl_miles/README.md) | Five async GSPO profiles, data loader and rewards |
 | [eval](eval/README.md) | Evaluation, dual judges, rejudging and reports |
+| [simulation](simulation/README.md) | Simulation SFT data, simulation RL launcher and inference lookahead |
 | [prompts](prompts/README.md) | Judge templates for seven domains |
 | [runtime](runtime/README.md) | Pinned sources, patches and runtime checks |
 | [docs](docs/README.md) | Documentation navigation and parameter index |

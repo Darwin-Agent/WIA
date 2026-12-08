@@ -41,7 +41,7 @@
 </p>
 
 [快速开始](#快速开始) · [环境安装](ENVIRONMENT_zh.md) · [并行配置](#模型与资源) ·
-[完整参数参考](docs/CONFIGURATION_zh.md) · [服务部署](#需要哪些服务) · [文档导航](docs/README_zh.md)
+[完整参数参考](docs/CONFIGURATION_zh.md) · [服务部署](#需要哪些服务) · [仿真实验](simulation/README_zh.md) · [文档导航](docs/README_zh.md)
 
 ## 训练前必须安装
 
@@ -68,6 +68,7 @@ RL 安装器会自动调用 `bootstrap_miles.sh`；仅运行 bootstrap **只准�
 - **RL**：actor 与 rollout 分离，支持异步采样、权重同步、断点恢复和可配置奖励。
 - **Reward Server**：DeepSeek-V4-Flash judge；可选 Qwen3 Embedding 相似度服务。
 - **Evaluation**：本地 vLLM 或自建兼容服务，支持 CoT 开关、分领域评分与续跑。
+- **Simulation**：仿真 SFT 轨迹生成、在世界模型环境中进行仿真 RL rollout，以及四个 agent 基准上的推理前瞻。
 
 仓库包含代码、启动器、提示词和框架补丁；**不包含权重、训练数据、虚拟环境、
 已部署服务或访问凭据**。下载代码后，需要先完成环境、数据和服务配置。
@@ -144,6 +145,7 @@ DP 是 Dense 数据并行度，不把 EP 再作为除数。
 | RL：4B / 9B / 27B / 35B-A3B | Ray + Megatron actor + SGLang rollout | LLM judge；similarity 默认关闭 |
 | RL：122B-A10B | Ray + Megatron actor + SGLang rollout | LLM judge + similarity API + embedding 后端 |
 | 独立 Eval | 本地 vLLM，或用户配置的兼容推理服务 | LLM judge；`--skip-judge` 可只生成 |
+| 仿真实验 | 仿真 SFT 使用 ms-swift；仿真 RL 使用 Miles | 世界模型、policy/teacher/selector 与 judge 服务；推理前瞻需要沙箱运行时 |
 
 RL rollout 由 Miles 管理，**不是**单独部署的 DeepSeek judge。
 部署文档：[DeepSeek judge](rl_miles/DS-V4-Flash/README_zh.md) ·
@@ -195,6 +197,7 @@ RL 使用独立 CUDA13 栈；不要混装。准备权重时保留完整 HF confi
 - [SFT：加载 CPT 权重并运行 CP4 微调](sft_code/README_zh.md#快速开始)
 - [RL：部署奖励服务、组建 Ray 集群并训练](rl_miles/README_zh.md#快速开始)
 - [Eval：生成、评分、续跑与汇总](eval/README_zh.md#快速开始)
+- [仿真实验：采样轨迹、训练仿真 SFT/RL 并运行推理前瞻](simulation/README_zh.md)
 
 先使用入口的 `--help` / `DRY_RUN=1` 检查参数，再验证小规模模型加载、通信和服务请求。
 RL dry-run 仍需可读取的 HF `config.json`；任何 dry-run 都不证明完整 GPU 训练可运行。
@@ -213,6 +216,7 @@ RL dry-run 仍需可读取的 HF `config.json`；任何 dry-run 都不证明完�
 | [sft_code](sft_code/README_zh.md) | 4 个 SFT 入口、CP/拓扑检查 |
 | [rl_miles](rl_miles/README_zh.md) | 5 个异步 GSPO 入口、数据加载和奖励 |
 | [eval](eval/README_zh.md) | 独立评测、双 judge、重新评分与汇总 |
+| [simulation](simulation/README_zh.md) | 仿真 SFT 数据、仿真 RL 入口与推理前瞻 |
 | [prompts](prompts/README_zh.md) | 七个领域的 judge 提示词 |
 | [runtime](runtime/README_zh.md) | 固定框架版本、补丁应用与启动检查 |
 | [docs](docs/README_zh.md) | 配置索引与使用导航 |

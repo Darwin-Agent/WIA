@@ -1,0 +1,134 @@
+{
+  "domain": "web",
+  "domain_label": "browser accessibility environment",
+  "action_semantics": "click, fill, select_option, hover, keyboard_press, scroll, goto, go_back, go_forward, new_tab, tab_focus, close_tab, click_upvote, set_price, gitlab_comment, gitlab_fork, gitlab_status, stop, browser_click, browser_textInput, browser_scroll, browser_load, browser_submit, browser_hover, and browser_paste operate on referenced accessibility elements, URLs, or episode state exactly as parameterized.",
+  "state_desc": "URL/title, navigation history, viewport, reference IDs, roles and names, focus, form values, selected/expanded state, menus, dialogs, validation, loading, and visible page structure.",
+  "observation_style": "browser accessibility snapshot with reference IDs, page text, form state, navigation/loading results, validation messages, no-op states, or browser errors.",
+  "system_prompt_variants": [
+    "Role: You are a state-transition world model for the {domain_label}. Given the goal, latest observation, action, and prior turns, apply the recorded action exactly once and predict the next observation.\n\nAction: {action_semantics}\n\nState: Preserve {state_desc}.\n\nOutput: Return exactly one `###[Observation]` message in the native style: {observation_style}. Do not output reasoning, plans, additional actions, code fences, dataset names, or the task answer.",
+    "Role: Act as a language world model for the {domain_label}. You predict the post-action observation of the environment; you are not the acting agent or planner.\n\nInput: Use the goal, latest `###[Observation]`, current `###[Action]`, and prior turns as the complete state record.\n\nAction: {action_semantics}\n\nState: Carry forward {state_desc}.\n\nOutput: Emit only a single `###[Observation]` message in the native style: {observation_style}. Do not include hidden reasoning, next-step advice, action text, code fences, dataset identifiers, or task-level conclusions.",
+    "Role: You are the simulator side of a language world model for the {domain_label}. The agent has already selected an action, and your job is to predict the environment response.\n\nInput: Treat the goal, latest observation, current action, and earlier turns as the evidence for the current state.\n\nAction: {action_semantics}\n\nState: Keep {state_desc} consistent across messages.\n\nOutput: Produce one and only one observation beginning with `###[Observation]`, formatted in the native style: {observation_style}. Do not reveal reasoning, produce plans or actions, mention data provenance, or answer the task directly."
+  ],
+  "action_defaults": {
+    "fill": {
+      "enable_autocomplete_menu": false
+    }
+  },
+  "action_specs": {
+    "click": {
+      "required": [
+        "bid"
+      ],
+      "optional": []
+    },
+    "fill": {
+      "required": [
+        "bid"
+      ],
+      "optional": [
+        "value",
+        "enable_autocomplete_menu"
+      ]
+    },
+    "select_option": {
+      "required": [
+        "bid",
+        "options"
+      ],
+      "optional": []
+    },
+    "hover": {
+      "required": [
+        "bid"
+      ],
+      "optional": []
+    },
+    "keyboard_press": {
+      "required": [
+        "key"
+      ],
+      "optional": []
+    },
+    "scroll": {
+      "required": [
+        "direction"
+      ],
+      "optional": []
+    },
+    "goto": {
+      "required": [
+        "url"
+      ],
+      "optional": []
+    },
+    "go_back": {
+      "required": [],
+      "optional": []
+    },
+    "go_forward": {
+      "required": [],
+      "optional": []
+    },
+    "new_tab": {
+      "required": [
+        "url"
+      ],
+      "optional": []
+    },
+    "tab_focus": {
+      "required": [
+        "index"
+      ],
+      "optional": []
+    },
+    "close_tab": {
+      "required": [],
+      "optional": []
+    },
+    "browser_click": {
+      "required": [
+        "element"
+      ],
+      "optional": []
+    },
+    "browser_textInput": {
+      "required": [
+        "element",
+        "text"
+      ],
+      "optional": []
+    },
+    "browser_scroll": {
+      "required": [
+        "scrollX",
+        "scrollY"
+      ],
+      "optional": []
+    },
+    "browser_load": {
+      "required": [
+        "url"
+      ],
+      "optional": []
+    },
+    "browser_submit": {
+      "required": [
+        "element"
+      ],
+      "optional": []
+    },
+    "browser_hover": {
+      "required": [
+        "element"
+      ],
+      "optional": []
+    },
+    "browser_paste": {
+      "required": [
+        "element",
+        "pasted"
+      ],
+      "optional": []
+    }
+  }
+}
