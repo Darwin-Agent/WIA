@@ -1,0 +1,66 @@
+name: Publish static homepage
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate public homepage
+        run: node --test tests/site.test.cjs
+      - name: Stage public files only
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p _site/demos _site/assets/affiliations
+          cp site/index.html site/demos.html site/styles.css site/i18n.js site/demos.js site/.nojekyll _site/
+          for institution in xiaomi sii ecnu casia; do
+            asset="site/assets/affiliations/${institution}_full.png"
+            test ! -L "$asset"
+            test -s "$asset"
+            test "$(stat -c%s "$asset")" -lt 1000000
+            cp "$asset" _site/assets/affiliations/
+          done
+          for domain in android mcp os search swe terminal web; do
+            asset="site/demos/$domain.mp4"
+            test ! -L "$asset"
+            test -s "$asset"
+            test "$(stat -c%s "$asset")" -lt 100000000
+            cp "$asset" _site/demos/
+          done
+          for asset in WIA_promo_1080p.mp4 WIA_cover_1920x1080.png; do
+            source="site/demos/$asset"
+            test ! -L "$source"
+            test -s "$source"
+            test "$(stat -c%s "$source")" -lt 100000000
+            cp "$source" _site/demos/
+          done
+          test -z "$(find _site -type l -print)"
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
